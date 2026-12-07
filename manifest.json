@@ -1,1 +1,12 @@
-{"name":"MoneyForLife - Quản lý tài chính cá nhân","short_name":"MoneyForLife","start_url":"./","display":"standalone","orientation":"any","background_color":"#101827","theme_color":"#101827","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "MoneyForLife — Quản lý tài chính cá nhân",
+  "short_name": "MoneyForLife",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fa",
+  "theme_color": "#111b2b",
+  "description": "Quản lý thu chi cá nhân đa tiền tệ, lưu trữ riêng tư trên thiết bị.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
