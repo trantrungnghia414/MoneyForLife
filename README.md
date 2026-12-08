@@ -1,4 +1,4 @@
-# MoneyForLife V2
+# MoneyForLife V3
 
 Ứng dụng quản lý tài chính cá nhân, ưu tiên mobile, hỗ trợ nhiều loại tiền và lưu dữ liệu cục bộ bằng IndexedDB.
 
