@@ -5,5 +5,5 @@ export const firebaseConfig = {
   projectId: "moneytome-387e5",
   storageBucket: "moneytome-387e5.firebasestorage.app",
   messagingSenderId: "760151676148",
-  appId: "1:760151676148:web:43fffb1ce7b16996e6baa1"
+  appId: "1:760151676148:web:43fffb1ce7b16996e6baa1",
 };
