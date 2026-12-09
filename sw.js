@@ -1,8 +1,10 @@
-const CACHE='moneyforlife-v3-shell';
-const SHELL=['./','./index.html','./css/style.css','./js/app.js','./js/db.js','./manifest.json','./icon.svg'];
+const CACHE='moneyforlife-v4-shell';
+const SHELL=['./','./index.html','./css/style.css','./js/app.js','./js/db.js','./js/auth.js','./js/firebase.js','./js/firebase-config.js','./manifest.json','./icon.svg'];
+const cacheable=u=>u.origin===location.origin||(u.hostname==='www.gstatic.com'&&u.pathname.startsWith('/firebasejs/'));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+  const u=new URL(e.request.url);
+  if(e.request.method!=='GET'||!cacheable(u))return;
   e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request).then(c=>c||caches.match('./index.html'))));
 });
