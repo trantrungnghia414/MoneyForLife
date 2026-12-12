@@ -1561,10 +1561,20 @@ $("#tabs").innerHTML =
 addEventListener("hashchange", () => {
   if (S.accounts.length) route();
 });
-if ("serviceWorker" in navigator)
-  addEventListener("load", () =>
-    navigator.serviceWorker.register("./sw.js").catch(() => {}),
-  );
+if ("serviceWorker" in navigator) {
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (refreshing) return;
+    refreshing = true;
+    location.reload();
+  });
+  addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js?v=20261212", { updateViaCache: "none" })
+      .then((registration) => registration.update())
+      .catch(() => {});
+  });
+}
 addEventListener("offline", () =>
   toast("Đang offline — thay đổi được lưu tạm và tự đồng bộ khi có mạng"),
 );

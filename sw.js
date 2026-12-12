@@ -1,4 +1,5 @@
-const CACHE = "moneytome-v4-shell";
+const CACHE = "moneytome-v5-20261212";
+const ICON_VERSION = "20261212";
 const SHELL = [
   "./",
   "./index.html",
@@ -9,8 +10,8 @@ const SHELL = [
   "./js/fx.js",
   "./js/firebase.js",
   "./js/firebase-config.js",
-  "./manifest.json",
-  "./icon.svg",
+  `./manifest.json?v=${ICON_VERSION}`,
+  `./icon.svg?v=${ICON_VERSION}`,
 ];
 // Chỉ cache app shell và SDK Firebase. API tỷ giá luôn đi thẳng ra mạng (không cache) để luôn là số thực tế.
 const cacheable = (u) =>
@@ -33,6 +34,13 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || !cacheable(u)) return;
+  if (
+    u.pathname.endsWith("/icon.svg") ||
+    u.pathname.endsWith("/manifest.json")
+  ) {
+    e.respondWith(fetch(e.request, { cache: "no-store" }));
+    return;
+  }
   e.respondWith(
     fetch(e.request)
       .then((r) => {
